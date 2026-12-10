@@ -40,6 +40,29 @@ describe('LocationResolver.resolveText', () => {
     expect(loc?.suburb).toBeUndefined();
   });
 
+  it('street + city goes to the geocoder instead of stopping at city level', async () => {
+    const geo = new FakeGeocoder({
+      'koeberg road, maitland, cape town': { lat: -33.9055, lon: 18.4875, displayName: 'Koeberg Road, Brooklyn' },
+    });
+    const loc = await new LocationResolver(repo, geo).resolveText('Koeberg Road, Maitland, Cape Town');
+    expect(geo.calls).toHaveLength(1);
+    expect(loc?.source).toBe('geocoder');
+    expect(loc?.suburb?.id).toBe('cape-town/brooklyn');
+  });
+
+  it('street + city falls back to city level when the geocoder finds nothing', async () => {
+    const loc = await new LocationResolver(repo, new FakeGeocoder()).resolveText('Nowhere Lane, Cape Town');
+    expect(loc?.city?.id).toBe('cape-town');
+    expect(loc?.suburb).toBeUndefined();
+  });
+
+  it('"Cape Town, Western Cape" is still city level without calling the geocoder', async () => {
+    const geo = new FakeGeocoder();
+    const loc = await new LocationResolver(repo, geo).resolveText('Cape Town, Western Cape');
+    expect(loc?.city?.id).toBe('cape-town');
+    expect(geo.calls).toHaveLength(0);
+  });
+
   it('area name on its own resolves to the area', async () => {
     const loc = await resolver.resolveText('Blouberg');
     expect(loc?.area?.id).toBe('cape-town/blaauwberg');

@@ -167,6 +167,18 @@ npm run validate-data  # checks data/places/*.json
 npm run build && npm start
 ```
 
+### Checking it works end to end
+
+With the server running (`npm run dev`), run this in a second terminal:
+
+```bash
+npm run smoke                                # against http://localhost:3000
+npm run smoke -- https://your-deployed-api   # against a deployment
+```
+
+This makes real calls to OpenStreetMap (Nominatim + Overpass) and prints PASS/FAIL for each feature, plus the
+driving schools it found around Rugby. Zero schools is a valid result: few SA driving schools are mapped on OSM yet.
+
 ## License
 
 MIT. See [LICENSE](LICENSE). Map data © OpenStreetMap contributors, ODbL.

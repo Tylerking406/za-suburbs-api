@@ -15,6 +15,7 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "validate-data": "tsx scripts/validate-data.ts",
+    "smoke": "tsx scripts/smoke-test.ts",
     "import-suburbs": "tsx scripts/import-suburbs.ts"
   },
   "keywords": [

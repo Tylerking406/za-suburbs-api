@@ -46,9 +46,12 @@ export class LocationResolver {
     const local = this.matchDataset(query);
     if (local) return local;
 
-    if (!this.fallback || !this.geocoder) return null;
+    // e.g. "Koeberg Road, Maitland, Cape Town": we know the city but not the street, so ask the
+    // geocoder first and only fall back to "somewhere in Cape Town" if it finds nothing.
+    const cityOnly = this.matchCityOnly(query);
+    if (!this.fallback || !this.geocoder) return cityOnly;
     const geo = await this.geocoder.search(query);
-    if (!geo) return null;
+    if (!geo) return cityOnly;
 
     // Prefer the suburb name Nominatim reports, then nearest centroid.
     const byName = geo.suburb ? this.repo.findSuburbByName(geo.suburb) : undefined;
@@ -117,15 +120,32 @@ export class LocationResolver {
       }
     }
 
-    // Only a city ("Cape Town") -> city level, no suburb.
-    if (citiesMentioned.size === 1) {
-      const city = this.repo.getCity([...citiesMentioned][0])!;
-      const subs = this.repo.listSuburbs({ cityId: city.id });
-      const lat = subs.reduce((s, x) => s + x.lat, 0) / subs.length;
-      const lon = subs.reduce((s, x) => s + x.lon, 0) / subs.length;
-      return { query, lat, lon, city, province: this.repo.getProvince(city.provinceId), source: 'dataset' };
+    // Just a city ("Cape Town", "Joburg, Gauteng") -> city level, no suburb.
+    const cityOnly = this.matchCityOnly(query);
+    if (cityOnly) {
+      const words = [cityOnly.city!.name, ...cityOnly.city!.aliases, cityOnly.province?.name ?? '', 'south africa', 'sa', 'za']
+        .map(normalize)
+        .filter(Boolean)
+        .sort((a, b) => b.length - a.length);
+      let rest = ` ${q} `;
+      for (const w of words) rest = rest.split(` ${w} `).join(' ');
+      if (!rest.trim()) return cityOnly;
     }
     return null;
+  }
+
+  /** City-level location if exactly one known city is named in the query. */
+  private matchCityOnly(query: string): ResolvedLocation | null {
+    const q = normalize(query);
+    const cities = this.repo
+      .listCities()
+      .filter((c) => [c.name, ...c.aliases].some((n) => containsPhrase(q, normalize(n))));
+    if (cities.length !== 1) return null;
+    const city = cities[0];
+    const subs = this.repo.listSuburbs({ cityId: city.id });
+    const lat = subs.reduce((s, x) => s + x.lat, 0) / subs.length;
+    const lon = subs.reduce((s, x) => s + x.lon, 0) / subs.length;
+    return { query, lat, lon, city, province: this.repo.getProvince(city.provinceId), source: 'dataset' };
   }
 
   /** Exact phrase match scores highest (longer names win), typo-tolerant match scores lower. */
