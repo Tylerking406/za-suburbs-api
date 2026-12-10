@@ -1,0 +1,39 @@
+{
+  "name": "za-suburbs-api",
+  "version": "0.1.0",
+  "description": "Open-source South African suburb/town lookup API on OpenStreetMap, with area grouping (e.g. Rugby + Sanddrift -> Milnerton) and nearby driving-school search.",
+  "type": "module",
+  "main": "dist/server.js",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/server.js",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "validate-data": "tsx scripts/validate-data.ts",
+    "import-suburbs": "tsx scripts/import-suburbs.ts"
+  },
+  "keywords": [
+    "south-africa",
+    "suburbs",
+    "openstreetmap",
+    "nominatim",
+    "overpass",
+    "driving-school",
+    "api"
+  ],
+  "dependencies": {
+    "@fastify/cors": "^11.4.3",
+    "fastify": "^5.12.8"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

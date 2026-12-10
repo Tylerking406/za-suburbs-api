@@ -1,0 +1,14 @@
+[
+  {
+    "id": "example-1",
+    "name": "Example Driving Academy (sample data)",
+    "lat": -33.8785,
+    "lon": 18.5050,
+    "suburbId": "cape-town/sanddrift",
+    "servesSuburbIds": ["cape-town/rugby", "cape-town/milnerton"],
+    "address": "1 Example Street, Sanddrift, Cape Town",
+    "phone": "+27 00 000 0000",
+    "bookingUrl": "https://your-platform.example/book/example-1",
+    "services": ["Code 8", "Code 10", "K53 learner prep"]
+  }
+]

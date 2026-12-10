@@ -1,0 +1,58 @@
+{
+  "province": { "name": "Western Cape", "code": "WC" },
+  "cities": [
+    {
+      "name": "Cape Town",
+      "municipality": "City of Cape Town",
+      "aliases": ["Kaapstad", "CPT", "Cape Town Metro"],
+      "areas": [
+        {
+          "name": "Milnerton",
+          "aliases": ["Greater Milnerton"],
+          "suburbs": [
+            { "name": "Milnerton", "lat": -33.8700, "lon": 18.4960 },
+            { "name": "Rugby", "lat": -33.8935, "lon": 18.4930 },
+            { "name": "Sanddrift", "lat": -33.8790, "lon": 18.5040, "aliases": ["Sandrift", "Sand Drift"] },
+            { "name": "Milnerton Ridge", "lat": -33.8740, "lon": 18.5085 },
+            { "name": "Brooklyn", "lat": -33.9060, "lon": 18.4870 },
+            { "name": "Tygerhof", "lat": -33.8790, "lon": 18.4930 },
+            { "name": "Royal Ascot", "lat": -33.8645, "lon": 18.4995 },
+            { "name": "Phoenix", "lat": -33.8640, "lon": 18.5080 },
+            { "name": "Joe Slovo Park", "lat": -33.8690, "lon": 18.5150 },
+            { "name": "Montague Gardens", "lat": -33.8630, "lon": 18.5250 },
+            { "name": "Century City", "lat": -33.8900, "lon": 18.5110 },
+            { "name": "Killarney Gardens", "lat": -33.8480, "lon": 18.5230 },
+            { "name": "Summer Greens", "lat": -33.8560, "lon": 18.5370, "aliases": ["Summergreens"] }
+          ]
+        },
+        {
+          "name": "Blaauwberg",
+          "aliases": ["Blouberg", "Table View area"],
+          "suburbs": [
+            { "name": "Table View", "lat": -33.8250, "lon": 18.4900, "aliases": ["Tableview"] },
+            { "name": "Parklands", "lat": -33.8100, "lon": 18.5050 },
+            { "name": "Sunningdale", "lat": -33.7900, "lon": 18.5050 },
+            { "name": "Bloubergstrand", "lat": -33.8000, "lon": 18.4620, "aliases": ["Blouberg Strand"] },
+            { "name": "West Beach", "lat": -33.8160, "lon": 18.4770 },
+            { "name": "Flamingo Vlei", "lat": -33.8330, "lon": 18.4970 },
+            { "name": "Big Bay", "lat": -33.7920, "lon": 18.4570 },
+            { "name": "Sunset Beach", "lat": -33.8420, "lon": 18.4830 }
+          ]
+        },
+        {
+          "name": "City Bowl",
+          "aliases": ["Cape Town CBD area"],
+          "suburbs": [
+            { "name": "Cape Town City Centre", "lat": -33.9220, "lon": 18.4230, "aliases": ["CBD", "Cape Town CBD", "City Centre"] },
+            { "name": "Gardens", "lat": -33.9350, "lon": 18.4110 },
+            { "name": "Tamboerskloof", "lat": -33.9300, "lon": 18.4060 },
+            { "name": "Oranjezicht", "lat": -33.9390, "lon": 18.4160 },
+            { "name": "Vredehoek", "lat": -33.9400, "lon": 18.4250 },
+            { "name": "Woodstock", "lat": -33.9280, "lon": 18.4470 },
+            { "name": "Bo-Kaap", "lat": -33.9200, "lon": 18.4150, "aliases": ["Bokaap", "Schotsche Kloof"] }
+          ]
+        }
+      ]
+    }
+  ]
+}

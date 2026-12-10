@@ -1,0 +1,37 @@
+{
+  "province": { "name": "Gauteng", "code": "GP" },
+  "cities": [
+    {
+      "name": "Johannesburg",
+      "municipality": "City of Johannesburg",
+      "aliases": ["Joburg", "Jozi", "JHB", "Egoli"],
+      "areas": [
+        {
+          "name": "Sandton",
+          "aliases": ["Greater Sandton"],
+          "suburbs": [
+            { "name": "Sandton Central", "lat": -26.1076, "lon": 28.0567, "aliases": ["Sandton CBD", "Sandton"] },
+            { "name": "Sandown", "lat": -26.1000, "lon": 28.0600 },
+            { "name": "Morningside", "lat": -26.0790, "lon": 28.0580 },
+            { "name": "Bryanston", "lat": -26.0560, "lon": 28.0230 },
+            { "name": "Rivonia", "lat": -26.0500, "lon": 28.0600 },
+            { "name": "Illovo", "lat": -26.1310, "lon": 28.0490 },
+            { "name": "Parkmore", "lat": -26.0960, "lon": 28.0400 }
+          ]
+        },
+        {
+          "name": "Soweto",
+          "suburbs": [
+            { "name": "Orlando West", "lat": -26.2380, "lon": 27.9080 },
+            { "name": "Orlando East", "lat": -26.2340, "lon": 27.9230 },
+            { "name": "Diepkloof", "lat": -26.2470, "lon": 27.9470 },
+            { "name": "Meadowlands", "lat": -26.2120, "lon": 27.9000 },
+            { "name": "Pimville", "lat": -26.2650, "lon": 27.9220 },
+            { "name": "Dobsonville", "lat": -26.2210, "lon": 27.8560 },
+            { "name": "Protea Glen", "lat": -26.2780, "lon": 27.8160 }
+          ]
+        }
+      ]
+    }
+  ]
+}
