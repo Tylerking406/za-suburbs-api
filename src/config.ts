@@ -25,7 +25,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     port: num(env.PORT, 3000),
     host: env.HOST ?? '0.0.0.0',
     corsOrigin: env.CORS_ORIGIN ?? '*',
-    userAgent: env.OSM_USER_AGENT ?? 'za-suburbs-api/0.1 (+https://github.com/za-suburbs-api)',
+    userAgent: env.OSM_USER_AGENT ?? 'za-suburbs-api/0.1 (+https://github.com/Tylerking406/za-suburbs-api)',
     nominatimUrl: env.NOMINATIM_URL ?? 'https://nominatim.openstreetmap.org',
     overpassUrl: env.OVERPASS_URL ?? 'https://overpass-api.de/api/interpreter',
     nominatimIntervalMs: num(env.NOMINATIM_INTERVAL_MS, 1100),

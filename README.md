@@ -25,7 +25,7 @@ data and lookup work for any "find things near me" use case in South Africa.
 ## Quick start
 
 ```bash
-git clone <this repo> && cd za-suburbs-api
+git clone https://github.com/Tylerking406/za-suburbs-api.git && cd za-suburbs-api
 npm install
 cp .env.example .env        # set OSM_USER_AGENT to identify your app
 npm run dev                 # http://localhost:3000
